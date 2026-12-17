@@ -168,6 +168,32 @@
     .vid p{font-size:.8rem}
     .contact-box{padding:46px 22px}
   }
+
+  /* WhatsApp floating */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:99;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:.2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  /* Language toggle */
+  .lang-toggle{display:inline-flex;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden;font-weight:700;font-size:.82rem;cursor:pointer;background:#fff}
+  .lang-toggle button{border:0;background:transparent;padding:6px 13px;cursor:pointer;font:inherit;color:var(--accent)}
+  .lang-toggle button.on{background:var(--accent);color:#fff}
+  /* Hero socials */
+  .hero-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hero-socials a{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.88rem;padding:8px 15px;border-radius:999px;box-shadow:var(--shadow);transition:.2s}
+  .hero-socials a:hover{transform:translateY(-2px);border-color:var(--gold)}
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:880px;margin:0 auto}
+  .about-grid figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+  .about-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  .doc-card{display:block}
+  @media(max-width:640px){
+    .hero-socials{display:grid;grid-template-columns:1fr 1fr}
+    .hero-socials a{justify-content:center}
+    .cta{display:flex;flex-wrap:nowrap;gap:10px}
+    .cta .btn{flex:1;text-align:center;padding:12px 8px;font-size:.9rem}
+    .about-grid{grid-template-columns:1fr 1fr;gap:14px}
+    .nav nav{display:none}
+  }
 </style>
 </head>
 <body>
@@ -181,6 +207,7 @@
       <a href="#websites">Websites</a>
       <a href="#contact">Contact</a>
     </nav>
+    <span class="lang-toggle"><button id="lang-en" class="on" onclick="setLang('en')">EN</button><button id="lang-bn" onclick="setLang('bn')">বাংলা</button></span>
     <a class="btn" href="https://www.fiverr.com/mahmudrakib5" target="_blank" rel="noopener">Hire Me on Fiverr</a>
   </div>
 </header>
@@ -199,6 +226,14 @@
             <a class="btn" href="#videos">▶&nbsp; See My Video Work</a>
             <a class="btn ghost" href="#websites">See My Websites</a>
           </div>
+          <div class="hero-socials">
+            <a href="https://www.youtube.com/@MahmudulHasanRakib1" target="_blank" rel="noopener">▶ YouTube</a>
+            <a href="https://www.facebook.com/mahmudulhasanrakib567" target="_blank" rel="noopener">f Facebook</a>
+            <a href="https://www.instagram.com/mahmudul_hasan_rakib1" target="_blank" rel="noopener">◎ Instagram</a>
+            <a href="https://www.tiktok.com/@mahmudul.hasan.ra56" target="_blank" rel="noopener">♪ TikTok</a>
+            <a href="https://www.fiverr.com/mahmudrakib5" target="_blank" rel="noopener">Fiverr</a>
+            <a href="https://www.linkedin.com/in/mahmudulhasanrakib/" target="_blank" rel="noopener">in LinkedIn</a>
+          </div>
         </div>
         <div class="hero-photo">
           <div class="frame"><img src="assets/img/portrait.jpg" alt="Mahmudul Hasan Rakib"></div>
@@ -215,12 +250,27 @@
     </div>
   </div>
 
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-bn="পরিচিতি">About Me</div>
+        <h2 data-bn="আমার সম্পর্কে">About Me</h2>
+        <p data-bn="আমি মাহমুদুল হাসান রাকিব — ঢাকার ভিডিও এডিটর ও ওয়েব ডিজাইনার। প্রতিদিন শর্ট ভিডিও বানাই আর ব্যবসার জন্য প্রমোশন ভিডিও ও ওয়েবসাইট তৈরি করি।">I'm Mahmudul Hasan Rakib — a video editor and web designer from Dhaka. I create short videos daily and build promotion videos and websites for businesses.</p>
+      </div>
+      <div class="about-grid">
+        <figure class="reveal"><img src="assets/img/photo-studio.jpg" alt="Mahmudul Hasan Rakib in studio with microphone" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/photo-outdoor.jpg" alt="Mahmudul Hasan Rakib outdoors at night" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section id="services" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">What I Do</div>
-        <h2>Services</h2>
+        <h2 data-bn="সেবাসমূহ">Services</h2>
         <p>Three skills, one goal — content and websites that grow your business.</p>
       </div>
       <div class="grid3">
@@ -272,7 +322,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Portfolio</div>
-        <h2>Promotion Video Work</h2>
+        <h2 data-bn="প্রমোশন ভিডিওর কাজ">Promotion Video Work</h2>
         <p>Real product promotion videos I edited — styled captions, highlighted keywords, and a presenter who sells. Tap play to watch.</p>
       </div>
       <div class="grid4">
@@ -292,6 +342,18 @@
           <video controls preload="none" poster="assets/img/split-screen-promo-poster.jpg" src="assets/video/split-screen-promo.mp4"></video>
           <div class="meta"><span class="chip">Creative Edit</span><h3>Split-Screen Product Promo</h3><p>Holds attention to the end.</p></div>
         </div>
+        <div class="vid reveal">
+          <video controls preload="none" poster="assets/img/presenter-promo-poster.jpg" src="assets/video/presenter-promo.mp4"></video>
+          <div class="meta"><span class="chip">Presenter Video</span><h3>Presenter Promotion Video</h3><p>On-camera presenter who sells the product.</p></div>
+        </div>
+        <div class="vid reveal">
+          <video controls preload="none" poster="assets/img/rutab-ajwa-promo-poster.jpg" src="assets/video/rutab-ajwa-promo.mp4"></video>
+          <div class="meta"><span class="chip">Product Promo</span><h3>Rutab Ajwa Dates Promo</h3><p>Product promotion for a dates brand.</p></div>
+        </div>
+        <a class="vid reveal doc-card" href="https://youtu.be/AZKDivwCjbg" target="_blank" rel="noopener">
+          <img src="assets/img/rijalul-fajr-thumb.jpg" alt="Rijalul Fajr documentary" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover">
+          <div class="meta"><span class="chip">Documentary</span><h3>Rijalul Fajr Documentary</h3><p>Watch the full documentary on YouTube.</p></div>
+        </a>
       </div>
     </div>
   </section>
@@ -301,7 +363,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Portfolio</div>
-        <h2>Live Websites</h2>
+        <h2 data-bn="লাইভ ওয়েবসাইট">Live Websites</h2>
         <p>13+ websites I designed and built — shops, restaurants, travel, portfolios and more. Click any project to visit it live.</p>
       </div>
       <div class="grid-web">
@@ -411,6 +473,18 @@
   // Only one video plays at a time
   const vids = document.querySelectorAll('video');
   vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+</script>
+<a class="wa-float" href="https://wa.me/8801845354515" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.6.1.8-.1l1-1.2c.2-.3.5-.2.8-.1l2.7 1.3c.3.1.5.2.6.4 0 .1 0 .7-.3 1.4z"/></svg></a>
+<script>
+  function setLang(l){
+    document.getElementById('lang-en').classList.toggle('on',l==='en');
+    document.getElementById('lang-bn').classList.toggle('on',l==='bn');
+    document.querySelectorAll('[data-bn]').forEach(el=>{
+      if(!el.dataset.en) el.dataset.en=el.textContent;
+      el.textContent = l==='bn' ? el.dataset.bn : el.dataset.en;
+    });
+    document.documentElement.lang = l==='bn' ? 'bn' : 'en';
+  }
 </script>
 </body>
 </html>
