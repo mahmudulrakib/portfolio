@@ -209,12 +209,24 @@
   .faq p{color:var(--muted);margin-top:8px;font-size:.95rem}
   .lang-toggle{flex:none;box-shadow:var(--shadow)}
   .lang-toggle button{min-height:36px;padding:7px 15px;font-size:.88rem;line-height:1}
+  /* Landscape (long) video cards: full 16:9, never cropped into 9/16 */
+  .vid-wide{grid-column:span 2}
+  .vid-wide video,.vid-wide img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;display:block}
   @media(max-width:700px){
     .steps{grid-template-columns:1fr 1fr}
-    .nav{flex-wrap:wrap;justify-content:center;text-align:center;row-gap:10px}
-    .logo{font-size:1rem}
-    .lang-toggle button{min-height:38px;padding:8px 17px;font-size:.92rem}
-    .nav .btn{padding:9px 16px}
+    /* Compact one-row mobile header: small name | small toggle | small Fiverr */
+    .wrap{padding:0 16px}
+    .nav{flex-wrap:nowrap;justify-content:space-between;padding:11px 16px;gap:10px}
+    .logo{font-size:.95rem;letter-spacing:0}
+    .lang-toggle{box-shadow:none;border-width:1px}
+    .lang-toggle button{min-height:0;padding:5px 10px;font-size:.76rem}
+    .nav .btn{display:none}
+    .vid-wide{grid-column:1/-1}
+  }
+  @media(max-width:380px){
+    .logo{font-size:.8rem}
+    .nav .btn{padding:7px 9px;font-size:.74rem}
+    .lang-toggle button{padding:5px 7px;font-size:.72rem}
   }
 </style>
 </head>
@@ -356,7 +368,7 @@
           <video controls preload="none" poster="assets/img/shawl-promo-poster.jpg" src="assets/video/shawl-promo.mp4"></video>
           <div class="meta"><span class="chip">Presenter Video</span><h3>Calligraphy Shawl Promo</h3><p>Animated Bengali subtitles.</p></div>
         </div>
-        <div class="vid reveal">
+        <div class="vid vid-wide reveal">
           <video controls preload="none" poster="assets/img/atar-promo-poster.jpg" src="assets/video/atar-promo.mp4"></video>
           <div class="meta"><span class="chip">Product Ad</span><h3>Attar Collection Promo</h3><p>Styled “Online Order” call-to-action.</p></div>
         </div>
@@ -372,8 +384,8 @@
           <video controls preload="none" poster="assets/img/rutab-ajwa-promo-poster.jpg" src="assets/video/rutab-ajwa-promo.mp4"></video>
           <div class="meta"><span class="chip">Product Promo</span><h3>Rutab Ajwa Dates Promo</h3><p>Product promotion for a dates brand.</p></div>
         </div>
-        <a class="vid reveal doc-card" href="https://youtu.be/AZKDivwCjbg" target="_blank" rel="noopener">
-          <img src="assets/img/rijalul-fajr-thumb.jpg" alt="Rijalul Fajr documentary" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover">
+        <a class="vid vid-wide reveal doc-card" href="https://youtu.be/AZKDivwCjbg" target="_blank" rel="noopener">
+          <img src="assets/img/rijalul-fajr-thumb.jpg" alt="Rijalul Fajr documentary" loading="lazy">
           <div class="meta"><span class="chip">Documentary</span><h3>Rijalul Fajr Documentary</h3><p>Watch the full documentary on YouTube.</p></div>
         </a>
       </div>
