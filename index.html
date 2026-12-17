@@ -234,8 +234,8 @@
   .vid-subhead.wide-head{margin-top:52px}
   .vid-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
   .vid-grid .vid{flex:0 1 calc((100% - 36px)/3);display:flex;flex-direction:column}
-  .vid-wide-grid{display:grid;grid-template-columns:1fr;gap:26px;max-width:880px;margin:0 auto}
-  .vid-wide-grid .vid{display:flex;flex-direction:column}
+  .vid-wide-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:0 auto}
+  .vid-wide-grid .vid{flex:0 1 calc((100% - 36px)/3);display:flex;flex-direction:column}
   .vid .meta{flex:1;display:flex;flex-direction:column}
   .vid .chip{align-self:flex-start}
   .vid h3{line-height:1.35;min-height:2.7em}
@@ -247,7 +247,12 @@
   @media(max-width:600px){
     .vid-grid{gap:14px}
     .vid-grid .vid{flex-basis:calc((100% - 14px)/2)}
-    .vid-wide-grid{gap:18px}
+    .vid-wide-grid{gap:14px}
+    .vid-wide-grid .vid{flex-basis:calc((100% - 14px)/2)}
+    .vid-wide .meta{padding:10px 11px 12px}
+    .vid-wide h3{font-size:.82rem;min-height:2.7em}
+    .vid-wide p{font-size:.74rem;line-height:1.45}
+    .vid-wide .chip{font-size:.62rem;padding:3px 8px}
     .vid-subhead{font-size:1.02rem;margin-bottom:16px}
     .vid-subhead.wide-head{margin-top:38px}
     .vid h3{min-height:2.7em}
