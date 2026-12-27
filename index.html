@@ -297,6 +297,60 @@
   #ios-hint{position:fixed;left:14px;right:14px;bottom:18px;z-index:100;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.22);padding:16px 18px;font-size:15px;line-height:1.55}
   #ios-hint p{margin:0 0 10px}
   #ios-hint button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 22px;font:inherit;font-weight:700;cursor:pointer}
+
+  /* ===== anim-upgrade-20261227 (lightweight, own CSS) ===== */
+  @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes gradFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes blobDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,30px) scale(1.12)}}
+  @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  @keyframes shineSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+  @keyframes waPulse{0%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,0)}}
+  .hero .tag{animation:heroIn .7s ease both}
+  .hero h1{animation:heroIn .8s .08s ease both}
+  .hero p.lead{animation:heroIn .8s .18s ease both}
+  .hero .cta{animation:heroIn .8s .28s ease both}
+  .hero-socials{animation:heroIn .8s .38s ease both}
+  .hero-photo{animation:heroIn .9s .2s ease both}
+  .hero h1 .hl{background-size:220% auto;animation:gradFlow 5s ease infinite}
+  .hero::before{animation:blobDrift 11s ease-in-out infinite}
+  .hero::after{animation:blobDrift 13s ease-in-out infinite reverse}
+  .hero .tag i{animation:pulseDot 2s infinite}
+  /* richer scroll reveal (stagger via JS delay) */
+  .reveal{transform:translateY(34px) scale(.985);transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+  /* card lift + glow + cursor spotlight */
+  .card,.vid,.proj,.stat,.step{will-change:transform}
+  .card:hover,.vid:hover,.proj:hover{transform:translateY(-8px);box-shadow:0 26px 54px rgba(11,107,79,.2),0 0 0 1px rgba(201,162,39,.35)}
+  .card::after,.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(201,162,39,.16),transparent 65%)}
+  .proj{position:relative}
+  .card:hover::after,.proj:hover::after{opacity:1}
+  .card .icon{transition:transform .3s}
+  .card:hover .icon{transform:scale(1.1) rotate(-4deg)}
+  .step{transition:.28s}
+  .step:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .step b{transition:transform .3s}
+  .step:hover b{transform:scale(1.14)}
+  .about-grid figure{transition:transform .35s}
+  .about-grid figure:hover{transform:scale(1.02)}
+  .about-grid img{transition:transform .6s}
+  .about-grid figure:hover img{transform:scale(1.05)}
+  /* button shine */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+  .btn:hover::after{animation:shineSweep .7s ease}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .hero-socials a:hover,.socials a:hover{box-shadow:0 10px 24px rgba(11,107,79,.18)}
+  .wa-float{animation:waPulse 2.6s infinite}
+  .contact-box::before{animation:blobDrift 12s ease-in-out infinite}
+  .contact-box::after{animation:blobDrift 14s ease-in-out infinite reverse}
+  .faq details{transition:.25s}
+  .faq details:hover{border-color:#cfe5da;box-shadow:var(--shadow)}
+  .faq details[open]{border-color:var(--gold)}
+  header{transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 8px 28px rgba(30,42,36,.12)}
+  @media(prefers-reduced-motion:reduce){
+    .hero .tag,.hero h1,.hero p.lead,.hero .cta,.hero-socials,.hero-photo,.hero h1 .hl,.hero::before,.hero::after,.hero .tag i,.wa-float,.contact-box::before,.contact-box::after{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
 </style>
 </head>
 <body>
@@ -719,6 +773,36 @@
       hint.hidden=true; try{ sessionStorage.setItem('install-dismissed','1'); }catch(e){}
     });
     window.addEventListener('appinstalled', () => { bar.hidden=true; hint.hidden=true; });
+  })();
+</script>
+
+<script>
+  // anim-upgrade-20261227: stagger reveal + spotlight + header shadow (no text changes)
+  (function(){
+    var groups = ['.grid3','.grid-web','.vid-grid','.vid-wide-grid','.stats','.steps','.about-grid','.faq'];
+    groups.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(g){
+        Array.prototype.forEach.call(g.children, function(el,i){
+          if(el.classList && el.classList.contains('reveal')) el.style.transitionDelay = Math.min(i*0.08,0.4)+'s';
+        });
+      });
+    });
+    if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {
+      document.querySelectorAll('.card,.proj').forEach(function(el){
+        el.addEventListener('pointermove', function(e){
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+          el.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+        });
+      });
+    }
+    var header = document.querySelector('header'), ticking = false;
+    window.addEventListener('scroll', function(){
+      if(!ticking){ ticking = true; requestAnimationFrame(function(){
+        if(header) header.classList.toggle('scrolled', window.scrollY > 10);
+        ticking = false;
+      }); }
+    }, {passive:true});
   })();
 </script>
 </body>
